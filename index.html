@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindStrong Athletics - Athlete Mental Health</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(56,189,248,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(129,140,248,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-illustration {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-illustration::before {
+            content: '';
+            width: 350px;
+            height: 350px;
+            border: 2px dashed rgba(56,189,248,0.3);
+            border-radius: 50%;
+            position: absolute;
+            animation: spin 20s linear infinite;
+        }
+
+        .hero-emoji {
+            font-size: 8rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 100px 20px;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(129,140,248,0.1));
+            color: #38bdf8;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT / AWARENESS SECTION ===== */
+        .about {
+            background: #f8fafc;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border-radius: 20px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.05) 20px,
+                rgba(255,255,255,0.05) 40px
+            );
+        }
+
+        .about-image-text {
+            font-size: 6rem;
+            z-index: 1;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            margin-top: 30px;
+        }
+
+        .about-feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .about-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(129,140,248,0.1));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .about-feature-text h4 {
+            color: #0f172a;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .about-feature-text p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ===== CHALLENGES SECTION ===== */
+        .challenges {
+            background: #fff;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .challenge-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .challenge-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .challenge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .challenge-card h3 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .challenge-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* ===== STATISTICS SECTION ===== */
+        .statistics {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #fff;
+        }
+
+        .statistics .section-header h2 {
+            color: #fff;
+        }
+
+        .statistics .section-header p {
+            color: #94a3b8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .stat-card .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card .stat-title {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .stat-card .stat-desc {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* ===== STORIES / TESTIMONIALS ===== */
+        .stories {
+            background: #f8fafc;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .story-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .story-quote {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .story-card blockquote {
+            color: #475569;
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .story-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESOURCES SECTION ===== */
+        .resources {
+            background: #fff;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .resource-card {
+            display: flex;
+            gap: 25px;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .resource-card:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56,189,248,0.1);
+        }
+
+        .resource-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .resource-info h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .resource-info p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .resource-link {
+            color: #38bdf8;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .resource-link:hover {
+            color: #818cf8;
+        }
+
+        /* ===== TIPS SECTION ===== */
+        .tips {
+            background: #f8fafc;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tip-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .tip-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .tip-card:nth-child(1) .tip-image { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+        .tip-card:nth-child(2) .tip-image { background: linear-gradient(135deg, #818cf8, #6366f1); }
+        .tip-card:nth-child(3) .tip-image { background: linear-gradient(135deg, #34d399, #10b981); }
+        .tip-card:nth-child(4) .tip-image { background: linear-gradient(135deg, #fb923c, #f97316); }
+        .tip-card:nth-child(5) .tip-image { background: linear-gradient(135deg, #f472b6, #ec4899); }
+        .tip-card:nth-child(6) .tip-image { background: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+
+        .tip-content {
+            padding: 25px;
+        }
+
+        .tip-content h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tip-content p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .tip-number {
+            display: inline-block;
+            background: rgba(56,189,248,0.1);
+            color: #38bdf8;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq {
+            background: #fff;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: #38bdf8;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1.05rem;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .faq-question:hover {
+            color: #38bdf8;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #38bdf8;
+            transition: transform 0.3s;
+            font-weight: 300;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+        }
+
+        .faq-answer-content {
+            padding: 0 25px 20px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        /* ===== CRISIS SECTION ===== */
+        .crisis {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            text-align: center;
+        }
+
+        .crisis .section-header h2 {
+            color: #fff;
+        }
+
+        .crisis .section-header p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .crisis .section-label {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        .crisis-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .crisis-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .crisis-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            min-width: 250px;
+        }
+
+        .crisis-card h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .crisis-card .phone {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .crisis-card p {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ===== NEWSLETTER / CONTACT SECTION ===== */
+        .newsletter {
+            background: #f8fafc;
+        }
+
+        .newsletter-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 30px;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(56,189,248,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .newsletter-box h2 {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-box p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #64748b;
+        }
+
+        .newsletter-form input:focus {
+            border-color: #38bdf8;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+        }
+
+        /* ===== CONTACT FORM SECTION ===== */
+        .contact {
+            background: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-detail-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(129,140,248,0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-detail-text h4 {
+            color: #0f172a;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .contact-detail-text p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .contact-form {
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #0f172a;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #38bdf8;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .contact-form .btn-primary {
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 80px 20px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: #38bdf8;
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #64748b;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-bottom p {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-bottom-links a {
+            color: #475569;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(56,189,248,0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-container {
+                gap: 40px;
+            }
+
+            .challenges-grid,
+            .stories-grid,
+            .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #0f172a;
+                flex-direction: column;
+                padding: 80px 30px 30px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                margin: 0 auto 35px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-illustration {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-illustration::before {
+                width: 240px;
+                height: 240px;
+            }
+
+            .hero-emoji {
+                font-size: 5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .challenges-grid,
+            .stories-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .newsletter-box {
+                padding: 40px 25px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .crisis-numbers {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+
+            .stat-card .stat-number {
+                font-size: 2.2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Mind<span>Strong</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#challenges">Challenges</a></li>
+                <li><a href="#statistics">Statistics</a></li>
+                <li><a href="#stories">Stories</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#contact" class="nav-cta">Get Help</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Your Mind Is Your <span class="highlight">Greatest Asset</span></h1>
+                <p>Breaking the stigma around mental health in sports. Every champion deserves support — on and off the field.</p>
+                <div class="hero-buttons">
+                    <a href="#resources" class="btn-primary">Explore Resources</a>
+                    <a href="#stories" class="btn-secondary">Read Stories</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="counter1">35%</div>
+                        <div class="stat-label">of elite athletes face<br>mental health issues</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1 in 3</div>
+                        <div class="stat-label">college athletes report<br>anxiety symptoms</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">72%</div>
+                        <div class="stat-label">don't seek<br>professional help</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-illustration">
+                    <span class="hero-emoji">🧠</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT / AWARENESS SECTION ===== -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <span class="about-image-text">💪🧠</span>
+                </div>
+                <div class="about-content fade-in">
+                    <div class="section-label">Why It Matters</div>
+                    <h3>Mental Health Is Just as Important as Physical Health</h3>
+                    <p>Athletes are often perceived as mentally tough and resilient. But the pressures of competition, public scrutiny, injury recovery, and performance expectations can take a severe toll on mental well-being.</p>
+                    <p>It's time to change the narrative. Seeking help is a sign of strength, not weakness.</p>
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">🎯</div>
+                            <div class="about-feature-text">
+                                <h4>Performance Pressure</h4>
+                                <p>The constant demand to perform at the highest level can lead to burnout and anxiety.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">🔕</div>
+                            <div class="about-feature-text">
+                                <h4>Stigma & Silence</h4>
+                                <p>Many athletes suffer in silence due to the stigma surrounding mental health in sports culture.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <div class="about-feature-icon">🤝</div>
+                            <div class="about-feature-text">
+                                <h4>Support Systems</h4>
+                                <p>Building strong support networks is essential for athlete mental health and recovery.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CHALLENGES SECTION ===== -->
+    <section class="challenges" id="challenges">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Common Challenges</div>
+                <h2>Mental Health Struggles Athletes Face</h2>
+                <p>Understanding the unique pressures and psychological challenges that athletes encounter throughout their careers.</p>
+            </div>
+            <div class="challenges-grid">
+                <div class="challenge-card fade-in">
+                    <div class="challenge-icon">😰</div>
+                    <h3>Performance Anxiety</h3>
+                    <p>The fear of failure and underperformance can lead to debilitating anxiety before, during, and after competitions. Athletes may experience panic attacks, sleep disturbances, and loss of confidence.</p>
+                </div>
+                <div class="challenge-card fade-in">
+                    <div class="challenge-icon">😔</div>
+                    <h3>Depression</h3>
+                    <p>Athletes can experience depression triggered by injuries, career setbacks, identity loss, or the isolation that comes with intense training schedules and time away from loved ones.</p>
+                </div>
+                <div class="challenge-card fade-in">
+                    <div class="challenge-icon">🔥</div>
+                    <h3>Burnout</h3>
+                    <p>Overtraining syndrome and emotional exhaustion from years of relentless competition can lead to physical and mental burnout, causing athletes to lose passion for their sport.</p>
+                </div>
+                <div class="challenge-card fade-in">
+                    <div class="challenge-icon">🍽️</div>
+                    <h3>Eating Disorders</h3>
+                    <p>Sports that emphasize weight or body composition put athletes at higher risk for anorexia, bulimia, and other disordered eating patterns that affect both body and mind.</p>
+                </div>
+                <div class="challenge-card fade-in">
+                    <div class="challenge-icon">🏥</div>
+                    <h3>Injury & Identity Crisis</h3>
+                    <p>Career-threatening injuries can strip athletes of their identity, purpose, and social connections, leading to grief, depression, and existential questioning about who they are outside of sport.</p>
+                </div>
+                <div class="challenge-card fade-in">
+                    <div class="challenge-icon">🔄</div>
+                    <h3>Transition & Retirement</h3>
+                    <p>Leaving competitive sports — whether by choice or circumstance — is one of the hardest transitions athletes face, often accompanied by a profound sense of loss and uncertainty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATISTICS SECTION ===== -->
+    <section class="statistics" id="statistics">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">The Numbers</div>
+                <h2>Mental Health in Sports: By the Numbers</h2>
+                <p>Research reveals the hidden crisis affecting athletes at every level of competition.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">35%</div>
+                    <div class="stat-title">Elite Athletes</div>
+                    <div class="stat-desc">Experience anxiety, depression, or other mental health conditions</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">33%</div>
+                    <div class="stat-title">College Athletes</div>
+                    <div class="stat-desc">Report significant anxiety symptoms affecting daily life</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-title">Retired Athletes</div>
+                    <div class="stat-desc">Don't feel in control of their lives within 2 years of retirement</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">68%</div>
+                    <div class="stat-title">Young Athletes</div>
+                    <div class="stat-desc">Say pressure from parents or coaches affects their mental health</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STORIES SECTION ===== -->
+    <section class="stories" id="stories">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Real Stories</div>
+                <h2>Athletes Speaking Out</h2>
+                <p>Courageous athletes sharing their mental health journeys to inspire others and break the stigma.</p>
+            </div>
+            <div class="stories-grid">
+                <div class="story-card fade-in">
+                    <div class="story-quote">❝</div>
+                    <blockquote>"I was performing at my peak physically, but inside I was falling apart. Admitting I needed help was the bravest thing I've ever done — harder than any competition I've faced."</blockquote>
+                    <div class="story-author">
+                        <div class="author-avatar">🏊</div>
+                        <div class="author-info">
+                            <h4>Sarah Mitchell</h4>
+                            <p>Olympic Swimmer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-card fade-in">
+                    <div class="story-quote">❝</div>
+                    <blockquote>"After my ACL tear, I lost more than my ability to play — I lost my identity. Therapy helped me understand that I am more than my sport, and that's when real healing began."</blockquote>
+                    <div class="story-author">
+                        <div class="author-avatar">⚽</div>
+                        <div class="author-info">
+                            <h4>Marcus Johnson</h4>
+                            <p>Professional Soccer Player</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-card fade-in">
+                    <div class="story-quote">❝</div>
+                    <blockquote>"The pressure to maintain a certain weight nearly destroyed me. I want young athletes to know that your worth is not defined by a number on a scale or a scoreboard."</blockquote>
+                    <div class="story-author">
+                        <div class="author-avatar">🤸</div>
+                        <div class="author-info">
+                            <h4>Elena Rodriguez</h4>
+                            <p>Gymnast & Mental Health Advocate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESOURCES SECTION ===== -->
+    <section class="resources" id="resources">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Help & Support</div>
+                <h2>Mental Health Resources for Athletes</h2>
+                <p>Professional support and tools designed specifically for the unique needs of athletes.</p>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">📞</div>
+                    <div class="resource-info">
+                        <h3>Athlete Helpline</h3>
+                        <p>24/7 confidential support specifically designed for current and former athletes. Staffed by counselors who understand the sports world.</p>
+                        <a href="#" class="resource-link">Learn More →</a>
+                    </div>
+                </div>
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">🧘</div>
+                    <div class="resource-info">
+                        <h3>Mindfulness & Meditation</h3>
+                        <p>Sport-specific mindfulness programs and guided meditation sessions to help manage stress, improve focus, and build mental resilience.</p>
+                        <a href="#" class="resource-link">Start Practice →</a>
+                    </div>
+                </div>
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">👨‍⚕️</div>
+                    <div class="resource-info">
+                        <h3>Sports Psychologists</h3>
+                        <p>Find certified sports psychologists in your area who specialize in working with athletes at all levels of competition.</p>
+                        <a href="#" class="resource-link">Find a Provider →</a>
+                    </div>
+                </div>
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">👥</div>
+                    <div class="resource-info">
+                        <h3>Peer Support Groups</h3>
+                        <p>Connect with other athletes who understand your experience. Virtual and in-person group sessions facilitated by mental health professionals.</p>
+                        <a href="#" class="resource-link">Join a Group →</a>
+                    </div>
+                </div>
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">📱</div>
+                    <div class="resource-info">
+                        <h3>Mental Health Apps</h3>
+                        <p>Curated list of top-rated mental health apps designed for athletes, including mood tracking, CBT exercises, and sleep improvement tools.</p>
+                        <a href="#" class="resource-link">View Apps →</a>
+                    </div>
+                </div>
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">📚</div>
+                    <div class="resource-info">
+                        <h3>Educational Materials</h3>
+                        <p>Books, research papers, articles, and video courses on athlete mental health for athletes, coaches, parents, and support staff.</p>
+                        <a href="#" class="resource-link">Browse Library →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TIPS SECTION ===== -->
+    <section class="tips" id="tips">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Wellness Guide</div>
+                <h2>6 Tips for Athlete Mental Wellness</h2>
+                <p>Practical strategies to protect and strengthen your mental health while pursuing athletic excellence.</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card fade-in">
+                    <div class="tip-image">🗣️</div>
+                    <div class="tip-content">
+                        <span class="tip-number">1</span>
+                        <h3>Talk About It</h3>
+                        <p>Don't bottle up your feelings. Share your struggles with trusted teammates, coaches, family, or a mental health professional. Vulnerability is strength.</p>
+                    </div>
+                </div>
+                <div class="tip-card fade-in">
+                    <div class="tip-image">⚖️</div>
+                    <div class="tip-content">
+                        <span class="tip-number">2</span>
+                        <h3>Maintain Balance</h3>
+                        <p>Develop interests and relationships outside of sport. Your identity should be multifaceted — you are more than just an athlete.</p>
+                    </div>
+                </div>
+                <div class="tip-card fade-in">
+                    <div class="tip-image">😴</div>
+                    <div class="tip-content">
+                        <span class="tip-number">3</span>
+                        <h3>Prioritize Rest</h3>
+                        <p>Quality sleep and rest days are not signs of laziness — they're essential for both physical recovery and mental clarity. Listen to your body.</p>
+                    </div>
+                </div>
+                <div class="tip-card fade-in">
+                    <div class="tip-image">🧘</div>
+                    <div class="tip-content">
+                        <span class="tip-number">4</span>
+                        <h3>Practice Mindfulness</h3>
+                        <p>Incorporate meditation, deep breathing, or yoga into your routine. These practices reduce anxiety, improve focus, and build emotional resilience.</p>
+                    </div>
+                </div>
+                <div class="tip-card fade-in">
+                    <div class="tip-image">📵</div>
+                    <div class="tip-content">
+                        <span class="tip-number">5</span>
+                        <h3>Set Social Media Boundaries</h3>
+                        <p>Limit exposure to negative comments and comparison traps on social media. Your mental health is more important than likes and followers.</p>
+                    </div>
+                </div>
+                <div class="tip-card fade-in">
+                    <div class="tip-image">🎯</div>
+                    <div class="tip-content">
+                        <span class="tip-number">6</span>
+                        <h3>Set Realistic Goals</h3>
+                        <p>Focus on progress over perfection. Set process-oriented goals rather than outcome-based ones to reduce pressure and enjoy the journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq" id="faq">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">FAQ</div>
+                <h2>Frequently Asked Questions</h2>
+                <p>Answers to common questions about mental health in athletics.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Is it normal for athletes to struggle with mental health?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Absolutely. Research shows that athletes experience mental health challenges at rates equal to or higher than the general population. The unique pressures of competitive sport — including performance expectations, public scrutiny, injury risks, and demanding schedules — can significantly impact mental well-being. It's completely normal and nothing to be ashamed of.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Will seeking mental health help affect my career?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Seeking help is more likely to enhance your career than harm it. Many top athletes credit mental health support as a key factor in their success. Therapy and counseling are confidential, and many professional sports organizations now actively encourage and provide mental health resources for their athletes.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What's the difference between a sports psychologist and a regular therapist?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Sports psychologists specialize in the psychological factors that affect athletic performance and well-being. They understand the unique culture of sports, the pressures athletes face, and use techniques specifically designed for performance enhancement alongside mental health treatment. While regular therapists can also be helpful, sports psychologists bring specialized expertise in the athletic context.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        How can coaches support athlete mental health?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Coaches can create an open and supportive environment by normalizing conversations about mental health, recognizing signs of distress, connecting athletes with professional resources, avoiding excessive criticism, encouraging rest and recovery, and modeling healthy behaviors themselves. Building trust and showing that you care about athletes as people — not just performers — makes a significant difference.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        What are warning signs that an athlete needs help?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Warning signs include persistent mood changes, withdrawal from teammates and social activities, changes in sleep or eating patterns, declining performance without physical explanation, loss of interest in the sport, increased irritability or anger, substance use, expressions of hopelessness, and talk about self-harm. If you notice these signs in yourself or a teammate, it's important to reach out for help.
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        Can mental health training improve athletic performance?
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes! Mental skills training — including visualization, goal setting, self-talk, focus techniques, and stress management — has been shown to significantly improve athletic performance. Athletes who invest in their mental health often see improvements in confidence, consistency, recovery from setbacks, team dynamics, and overall enjoyment of their sport.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CRISIS SECTION ===== -->
+    <section class="crisis" id="crisis">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">⚠️ Crisis Support</div>
+                <h2>If You're in Crisis, You're Not Alone</h2>
+                <p>If you or someone you know is struggling, help is available right now. Please reach out.</p>
+            </div>
+            <div class="crisis-content fade-in">
+                <div class="crisis-numbers">
+                    <div class="crisis-card">
+                        <h3>National Suicide Prevention Lifeline</h3>
+                        <div class="phone">988</div>
+                        <p>Call or text, 24/7</p>
+                    </div>
+                    <div class="crisis-card">
+                        <h3>Crisis Text Line</h3>
+                        <div class="phone">Text HOME to 741741</div>
+                        <p>Free, 24/7 support</p>
+                    </div>
+                    <div class="crisis-card">
+                        <h3>Athlete-Specific Support</h3>
+                        <div class="phone">1-866-640-5174</div>
+                        <p>Athletes Connected Helpline</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWSLETTER SECTION ===== -->
+    <section class="newsletter">
+        <div class="section-container">
+            <div class="newsletter-box fade-in">
+                <h2>Stay Connected & Informed</h2>
+                <p>Join our community and receive weekly mental health tips, athlete stories, and resources directly in your inbox.</p>
+                <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-label">Get in Touch</div>
+                <h2>We're Here to Help</h2>
+                <p>Reach out to our team for support, questions, or to share your story.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3>Let's Start a Conversation</h3>
+                    <p>Whether you're an athlete seeking help, a coach wanting resources, or someone who wants to get involved, we'd love to hear from you.</p>
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">📧</div>
+                            <div class="contact-detail-text">
+                                <h4>Email Us</h4>
+                                <p>support@mindstrongathletics.org</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">📞</div>
+                            <div class="contact-detail-text">
+                                <h4>Call Us</h4>
+                                <p>1-800-MINDSTRONG (1-800-646-3787)</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">📍</div>
+                            <div class="contact-detail-text">
+                                <h4>Visit Us</h4>
+                                <p>123 Wellness Avenue, Suite 200, Los Angeles, CA 90001</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail-item">
+                            <div class="contact-detail-icon">🕐</div>
+                            <div class="contact-detail-text">
+                                <h4>Hours</h4>
+                                <p>Monday – Friday: 8am – 8pm PST | Crisis Line: 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="Your first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">I am a...</label>
+                            <select id="role" required>
+                                <option value="" disabled selected>Select your role</option>
+                                <option value="athlete">Current Athlete</option>
+                                <option value="former-athlete">Former Athlete</option>
+                                <option value="coach">Coach / Trainer</option>
+                                <option value="parent">Parent / Guardian</option>
+                                <option value="professional">Mental Health Professional</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">Mind<span>Strong</span></a>
+                <p>Dedicated to supporting athlete mental health through awareness, resources, and community. Every athlete deserves to thrive — mind and body.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Twitter">𝕏</a>
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="Facebook">f</a>
+                    <a href="#" class="social-link" title="YouTube">▶</a>
+                    <a href="#" class="social-link" title="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#challenges">Challenges</a></li>
+                    <li><a href="#statistics">Statistics</a></li>
+                    <li><a href="#stories">Stories</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#tips">Wellness Tips</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Find a Therapist</a></li>
+                    <li><a href="#">Self-Assessment Tools</a></li>
+                    <li><a href="#">For Coaches</a></li>
+                    <li><a href="#">For Parents</a></li>
+                    <li><a href="#">Research Library</a></li>
+                    <li><a href="#">Podcast</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get Involved</h4>
+                <ul>
+                    <li><a href="#">Volunteer</a></li>
+                    <li><a href="#">Donate</a></li>
+                    <li><a href="#">Share Your Story</a></li>
+                    <li><a href="#">Partner With Us</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MindStrong Athletics. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCROLL TO TOP BUTTON ===== -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll to top button visibility
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const answer = faqItem.querySelector('.faq-answer');
+            const toggle = button.querySelector('.faq-toggle');
+            const isActive = answer.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.faq-toggle').forEach(t => t.textContent = '+');
+
+            // Open clicked item if it was closed
+            if (!isActive) {
+                answer.classList.add('active');
+                toggle.textContent = '−';
+            }
+        }
+
+        // Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Newsletter Form Handler
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const email = input.value;
+
+            // Show success message
+            const box = document.querySelector('.newsletter-box');
+            const originalContent = box.innerHTML;
+
+            box.innerHTML = `
+                <div style="padding: 40px 0;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">✅</div>
+                    <h2 style="color: #fff; margin-bottom: 15px;">Thank You!</h2>
+                    <p style="color: #94a3b8; font-size: 1.1rem;">You've been subscribed with ${email}. Welcome to our community!</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                box.innerHTML = originalContent;
+            }, 4000);
+        }
+
+        // Contact Form Handler
+        function handleContact(e) {
+            e.preventDefault();
+
+            const firstName = document.getElementById('firstName').value;
+
+            const form = document.querySelector('.contact-form');
+            form.innerHTML = `
+                <div style="text-align: center; padding: 60px 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">💙</div>
+                    <h3 style="color: #0f172a; margin-bottom: 15px; font-size: 1.5rem;">Message Sent, ${firstName}!</h3>
+                    <p style="color: #64748b; font-size: 1rem;">Thank you for reaching out. Our team will get back to you within 24 hours. If you're in crisis, please call 988 immediately.</p>
+                </div>
+            `;
+        }
+
+        // Smooth active navigation highlighting
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    if (!link.classList.contains('nav-cta')) {
+                        link.style.color = '#38bdf8';
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
